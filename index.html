@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>居酒屋 灯(あかり) | 旬の肴と地酒</title>
+<meta name="description" content="旬の食材と全国の地酒を楽しめる、落ち着いた和の居酒屋「灯」。ご予約はお電話またはフォームから。">
+<style>
+:root{
+  --ink:#1c1a17; --paper:#f6f1e7; --gold:#b8893a; --red:#8c2f24; --muted:#6d655a;
+  --serif:"Yu Mincho","游明朝","Hiragino Mincho ProN","Noto Serif JP",serif;
+  --sans:"Yu Gothic","游ゴシック","Hiragino Sans","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.9}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(28,26,23,.92);color:#f6f1e7;backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--serif);font-size:1.3rem;letter-spacing:.2em}
+nav{display:flex;gap:22px;font-size:.9rem}
+nav a:hover{color:var(--gold)}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+.cta{background:var(--red);padding:4px 16px;border-radius:2px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#f6f1e7;
+  background:
+   radial-gradient(circle at 50% 40%,rgba(184,137,58,.28),transparent 55%),
+   linear-gradient(160deg,#2a211a,#14110e 70%)}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);letter-spacing:.35em;margin-left:.35em}
+.hero p{margin:18px 0 36px;letter-spacing:.2em;color:#d9cfbc}
+.btn{display:inline-block;padding:12px 36px;border:1px solid var(--gold);color:var(--gold);letter-spacing:.2em;transition:.25s}
+.btn:hover,.btn.solid{background:var(--gold);color:var(--ink)}
+
+/* sections */
+section{padding:96px 0;scroll-margin-top:60px}
+.title{text-align:center;margin-bottom:48px}
+.title h2{font-size:1.9rem;letter-spacing:.3em}
+.title span{display:block;font-size:.75rem;letter-spacing:.3em;color:var(--gold);margin-top:6px}
+.concept p{max-width:640px;margin:0 auto;text-align:center}
+
+/* menu */
+.dark{background:var(--ink);color:#f6f1e7}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px 56px}
+.menu-grid h3{color:var(--gold);border-bottom:1px solid #4a4238;padding-bottom:6px;margin-bottom:14px;letter-spacing:.15em}
+.menu-grid li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dotted #3b352d}
+.menu-grid li small{display:block;color:#a79d8c;font-size:.75rem;line-height:1.4}
+.note{text-align:center;margin-top:32px;font-size:.8rem;color:#a79d8c}
+
+/* news */
+.news li{list-style:none;display:flex;gap:24px;padding:14px 0;border-bottom:1px solid #d8cfbd}
+.news time{color:var(--muted);white-space:nowrap}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gallery div{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:10px;font-size:.8rem;color:#f6f1e7;
+  background:linear-gradient(135deg,#5a4630,#2a211a)}
+.gallery div:nth-child(2n){background:linear-gradient(135deg,#7a3a2c,#2a1914)}
+.gallery div:nth-child(3n){background:linear-gradient(135deg,#3d4a3a,#16190f)}
+
+/* info */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:720px){.info{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #d8cfbd;vertical-align:top}
+th{width:6em;color:var(--muted);font-weight:500}
+.map{min-height:280px;background:#e4dccb;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:16px}
+
+/* reserve */
+.reserve{background:var(--red);color:#f6f1e7;text-align:center}
+.reserve .tel{font-family:var(--serif);font-size:2.4rem;letter-spacing:.1em;display:block;margin:12px 0}
+.reserve .btn{border-color:#f6f1e7;color:#f6f1e7}
+.reserve .btn:hover{background:#f6f1e7;color:var(--red)}
+
+.rform{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.rform label{display:flex;flex-direction:column;font-size:.85rem;gap:4px}
+.rform .full{grid-column:1/-1}
+.rform input,.rform select,.rform textarea{font:inherit;padding:10px;border:1px solid #d9b9b3;background:#fff;color:var(--ink);border-radius:2px}
+.reserve .rform button{cursor:pointer;background:#f6f1e7;color:var(--red);border:1px solid #f6f1e7;font:inherit;letter-spacing:.2em;padding:14px}
+.reserve .rform button:hover{background:var(--ink);color:#f6f1e7;border-color:var(--ink)}
+#rmsg{text-align:center;font-size:.9rem;min-height:1.5em}
+@media(max-width:560px){.rform{grid-template-columns:1fr}}
+footer{background:#14110e;color:#a79d8c;text-align:center;padding:28px;font-size:.8rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo">灯</a>
+    <nav>
+      <a href="#concept">こだわり</a>
+      <a href="#menu">お品書き</a>
+      <a href="#news">お知らせ</a>
+      <a href="#gallery">ギャラリー</a>
+      <a href="#access">店舗情報</a>
+      <a href="#reserve" class="cta">ご予約</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <h1>灯</h1>
+      <p>旬の肴と、地酒と、ひとときの灯り。</p>
+      <a href="#reserve" class="btn">ご予約はこちら</a>
+    </div>
+  </div>
+
+  <section id="concept" class="concept">
+    <div class="wrap">
+      <div class="title"><h2>こだわり</h2><span>CONCEPT</span></div>
+      <p>産地から毎朝届く旬の魚と野菜、炭火で香ばしく焼き上げた串、全国から選りすぐった地酒。<br>
+      仕事帰りのひと杯にも、大切な方との食事にも。木のぬくもりに包まれた、心地よい時間をご用意しています。</p>
+    </div>
+  </section>
+
+  <section id="menu" class="dark">
+    <div class="wrap">
+      <div class="title"><h2>お品書き</h2><span>MENU</span></div>
+      <div class="menu-grid">
+        <div>
+          <h3>刺身・肴</h3>
+          <ul>
+            <li><span>本日のお造り盛り合わせ<small>三種盛り</small></span><span>1,480円</span></li>
+            <li><span>だし巻き玉子</span><span>780円</span></li>
+            <li><span>自家製さつま揚げ</span><span>680円</span></li>
+            <li><span>季節の天ぷら</span><span>980円</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>炭火焼き</h3>
+          <ul>
+            <li><span>焼き鳥盛り合わせ<small>五本</small></span><span>980円</span></li>
+            <li><span>地鶏もも炭火焼</span><span>1,180円</span></li>
+            <li><span>ほっけ一夜干し</span><span>1,280円</span></li>
+            <li><span>焼き野菜の盛り合わせ</span><span>780円</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>〆・ご飯もの</h3>
+          <ul>
+            <li><span>鯛茶漬け</span><span>980円</span></li>
+            <li><span>焼きおにぎり</span><span>480円</span></li>
+            <li><span>特製だしの茶碗蒸し</span><span>580円</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>お飲み物</h3>
+          <ul>
+            <li><span>生ビール</span><span>580円</span></li>
+            <li><span>本日の地酒<small>一合</small></span><span>880円〜</span></li>
+            <li><span>梅酒・果実酒</span><span>600円〜</span></li>
+            <li><span>ソフトドリンク</span><span>400円〜</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">※価格はすべて税込です。仕入れにより内容が変わる場合があります。(仮の内容です)</p>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="title"><h2>お知らせ</h2><span>NEWS</span></div>
+      <ul class="news">
+        <li><time>2026.12.15</time><span>年末年始の営業日についてお知らせします。</span></li>
+        <li><time>2026.12.01</time><span>冬の限定メニュー「牡蠣と白子」が始まりました。</span></li>
+        <li><time>2026.11.10</time><span>ホームページをリニューアルしました。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:0">
+    <div class="wrap">
+      <div class="title"><h2>ギャラリー</h2><span>GALLERY</span></div>
+      <div class="gallery">
+        <div>お料理</div><div>店内</div><div>カウンター席</div>
+        <div>地酒</div><div>炭火焼き</div><div>個室</div>
+      </div>
+      <p class="note" style="color:var(--muted)">※写真は準備中です。実際の写真に差し替えてください。</p>
+    </div>
+  </section>
+
+  <section id="access" style="background:#ece5d5">
+    <div class="wrap">
+      <div class="title"><h2>店舗情報</h2><span>ACCESS</span></div>
+      <div class="info">
+        <table>
+          <tr><th>店名</th><td>居酒屋 灯(あかり)</td></tr>
+          <tr><th>住所</th><td>〒000-0000<br>東京都○○区○○ 1-2-3 ○○ビル 1F</td></tr>
+          <tr><th>電話</th><td>03-0000-0000</td></tr>
+          <tr><th>営業時間</th><td>17:00〜23:30(L.O. 23:00)</td></tr>
+          <tr><th>定休日</th><td>毎週日曜日</td></tr>
+          <tr><th>席数</th><td>24席(カウンター8席・個室あり)</td></tr>
+          <tr><th>アクセス</th><td>○○駅 徒歩3分</td></tr>
+        </table>
+        <div class="map">ここに Googleマップ を<br>埋め込みます</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve" class="reserve">
+    <div class="wrap">
+      <div class="title" style="margin-bottom:16px"><h2>ご予約</h2><span style="color:#e8cf9a">RESERVATION</span></div>
+      <p>お電話でのご予約・ご相談はこちら</p>
+      <a href="tel:0300000000" class="tel">03-0000-0000</a>
+      <p style="margin-bottom:32px;font-size:.85rem">受付 16:00〜23:00(日曜定休)</p>
+      <p style="margin-bottom:16px">またはフォームから</p>
+      <form id="rform" class="rform">
+        <label>お名前<input name="name" required autocomplete="name"></label>
+        <label>電話番号<input name="tel" type="tel" required autocomplete="tel"></label>
+        <label>ご希望日<input name="date" type="date" required></label>
+        <label>ご希望時間
+          <select name="time" required>
+            <option value="">選択してください</option>
+            <option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option>
+            <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option>
+            <option>21:00</option><option>21:30</option><option>22:00</option>
+          </select>
+        </label>
+        <label>人数
+          <select name="people" required>
+            <option value="">選択してください</option>
+            <option>1名</option><option>2名</option><option>3名</option><option>4名</option>
+            <option>5名</option><option>6名</option><option>7名</option><option>8名以上</option>
+          </select>
+        </label>
+        <label>メールアドレス(任意)<input name="email" type="email" autocomplete="email"></label>
+        <label class="full">ご要望・アレルギーなど(任意)<textarea name="note" rows="3"></textarea></label>
+        <button type="submit" class="btn full">予約内容を送信する</button>
+        <p id="rmsg" class="full" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 居酒屋 灯 All Rights Reserved.</footer>
+
+<script>
+// 予約フォーム: 日付は今日以降のみ。送信先は SHOP_EMAIL(仮)。
+const SHOP_EMAIL = "info@example.com";
+const f = document.getElementById("rform");
+f.date.min = new Date().toISOString().slice(0,10);
+f.addEventListener("submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  const body = [
+    "【ご予約内容】",
+    "お名前: " + d.name,
+    "電話番号: " + d.tel,
+    "ご希望日: " + d.date,
+    "ご希望時間: " + d.time,
+    "人数: " + d.people,
+    "メール: " + (d.email || "なし"),
+    "ご要望: " + (d.note || "なし")
+  ].join("\n");
+  location.href = "mailto:" + SHOP_EMAIL + "?subject=" + encodeURIComponent("【ご予約】" + d.name + "様 " + d.date + " " + d.time) + "&body=" + encodeURIComponent(body);
+  document.getElementById("rmsg").textContent = "メールアプリが開きます。そのまま送信してください。お店からの確認連絡をもって予約確定となります。";
+});
+</script>
+</body>
+</html>
